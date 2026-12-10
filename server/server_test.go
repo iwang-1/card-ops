@@ -49,7 +49,6 @@ func TestIntakeValidatesDedupesAndReportsPerRowReasons(t *testing.T) {
 	if code != 200 || out["accepted"].(float64) != 1 || len(out["rejected"].([]any)) != 4 {
 		t.Fatalf("%d %v", code, out)
 	}
-	// resubmitting the same SKU from the same vendor is rejected, from a different vendor is fine
 	_, again := do(t, "POST", ts.URL+"/vendors/v1/intake", `{"cards":[{"sku":"A1","name":"Charizard","set":"Base","condition":"NM","price_cents":1}]}`)
 	if again["accepted"].(float64) != 0 {
 		t.Fatalf("duplicate accepted: %v", again)

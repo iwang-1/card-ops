@@ -7,7 +7,6 @@ import (
 	"testing"
 )
 
-// synthetic "card art": deterministic blocky pattern from a seed, rendered at any size
 func card(seed int64, size int) *image.RGBA {
 	r := rand.New(rand.NewSource(seed))
 	var cells [12][12]uint8

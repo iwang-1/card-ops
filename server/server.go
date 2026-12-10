@@ -161,7 +161,6 @@ func (s *Server) intake(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{"accepted": accepted, "rejected": rejected})
 }
 
-// transition moves a card between statuses with a compare-and-set UPDATE, so concurrent requests can't both win.
 func (s *Server) transition(from, to string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id := r.PathValue("id")
